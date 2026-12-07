@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+/* The Weeknight Table — brand tokens (see DESIGN_PLAN.md for contrast notes) */
+@theme {
+  --color-cream: #fff7ed;
+  --color-surface: #fffdf9;
+  --color-ink: #26221f;
+  --color-muted: #57504a;
+  --color-forest: #1e4d3b;
+  --color-forest-deep: #14382a;
+  --color-terra: #d95d39;
+  --color-terra-dark: #b44426;
+  --color-gold: #e9b44c;
+  --color-line: #e7dccb;
+  --color-line-strong: #d8c9ae;
+
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-cream text-ink font-sans antialiased;
+    text-wrap: pretty;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display text-balance;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-forest);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+  ::selection {
+    background: var(--color-gold);
+    color: var(--color-ink);
+  }
+}
+
+/* Tagline reveal: words start muted, colour in one at a time on scroll.
+   Under reduced motion the final state shows immediately (see TaglineReveal). */
+.tagline-word {
+  color: color-mix(in srgb, var(--color-ink) 28%, transparent);
+  transition:
+    color 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tagline-word.is-on {
+  color: var(--color-ink);
+}
+
+/* Recipe card time ribbon */
+.time-ribbon {
+  background: var(--color-terra-dark);
+  color: #fff;
+}
+
+/* Hero arch frame — echoes a dinner plate */
+.hero-arch {
+  border-radius: 999px 999px 24px 24px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .tagline-word {
+    color: var(--color-ink);
+  }
+}

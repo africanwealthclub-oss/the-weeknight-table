@@ -1,11 +1,11 @@
 # The Weeknight Table
 
-> Quick, dreamy recipes for busy home cooks — dinner in 30 minutes or less. Fourteen new recipes every week, two a day, Monday to Sunday: 15-minute dinners, one-pot meals, air fryer favourites, 5-ingredient dinners, meal prep lunches and easy desserts. Every recipe is timed from the moment you start to the moment you sit down, with ingredients, steps, servings and the pan or pot it was written around.
+> Quick, dreamy recipes for busy home cooks — dinner in 30 minutes or less. Twenty-eight recipes across two weeks, two a day, Monday to Sunday — fourteen new recipes every week: 15-minute dinners, one-pot meals, air fryer favourites, 5-ingredient dinners, meal prep lunches, easy desserts, sheet pan dinners and high-protein dinners. Every recipe is timed from the moment you start to the moment you sit down, with ingredients, steps, servings and the pan or pot it was written around.
 
 ## Pages
 
-- [The Weeknight Table — home](https://the-weeknight-table-dave-da3c.vercel.app/): This week's 14 recipes, the eight boards, how a weeknight works here, and the weekly menu signup.
-- [All recipes](https://the-weeknight-table-dave-da3c.vercel.app/recipes): The full list of this week's 14 recipes with times and servings.
+- [The Weeknight Table — home](https://the-weeknight-table-dave-da3c.vercel.app/): 28 recipes across two weeks, the eight boards, how a weeknight works here, and the weekly menu signup.
+- [All recipes](https://the-weeknight-table-dave-da3c.vercel.app/recipes): The full list of all 28 recipes with times and servings.
 - [About](https://the-weeknight-table-dave-da3c.vercel.app/about): The rule this table runs on — every recipe timed from a cold pan to the plate, 30 minutes or less.
 
 ## Recipes
@@ -24,6 +24,20 @@
 - [Honey Lime Chicken Meal Prep Rice Bowls](https://the-weeknight-table-dave-da3c.vercel.app/recipes/honey-lime-chicken-meal-prep-rice-bowls): Ready in 25 minutes, make-ahead lunch.
 - [15-Minute Shrimp Scampi Pasta](https://the-weeknight-table-dave-da3c.vercel.app/recipes/15-minute-shrimp-scampi-pasta): Ready in 15 minutes.
 - [30-Minute Mixed Berry Crumble](https://the-weeknight-table-dave-da3c.vercel.app/recipes/30-minute-mixed-berry-crumble): Ready in 30 minutes, dessert.
+- [Sheet Pan Lemon Herb Chicken & Asparagus](https://the-weeknight-table-dave-da3c.vercel.app/recipes/sheet-pan-lemon-herb-chicken-asparagus): Ready in 25 minutes, sheet pan.
+- [15-Minute Garlic Butter Shrimp & Spinach](https://the-weeknight-table-dave-da3c.vercel.app/recipes/15-minute-garlic-butter-shrimp-spinach): Ready in 13 minutes.
+- [Air Fryer Lemon Pepper Chicken Wings](https://the-weeknight-table-dave-da3c.vercel.app/recipes/air-fryer-lemon-pepper-chicken-wings): Ready in 25 minutes, air fryer.
+- [High-Protein Beef & Quinoa Power Bowls](https://the-weeknight-table-dave-da3c.vercel.app/recipes/high-protein-beef-quinoa-power-bowls): Ready in 25 minutes, high-protein.
+- [Sheet Pan Honey Mustard Salmon & Green Beans](https://the-weeknight-table-dave-da3c.vercel.app/recipes/sheet-pan-honey-mustard-salmon-green-beans): Ready in 22 minutes, sheet pan.
+- [5-Ingredient Pesto Chicken Pasta](https://the-weeknight-table-dave-da3c.vercel.app/recipes/5-ingredient-pesto-chicken-pasta): Ready in 20 minutes, five ingredients.
+- [One-Pot Chicken Fajita Pasta](https://the-weeknight-table-dave-da3c.vercel.app/recipes/one-pot-chicken-fajita-pasta): Ready in 25 minutes, one pot.
+- [High-Protein Mediterranean Tuna & White Bean Skillet](https://the-weeknight-table-dave-da3c.vercel.app/recipes/high-protein-mediterranean-tuna-white-bean-skillet): Ready in 15 minutes, high-protein.
+- [Sheet Pan Sausage, Peppers & Potatoes](https://the-weeknight-table-dave-da3c.vercel.app/recipes/sheet-pan-sausage-peppers-potatoes): Ready in 30 minutes, sheet pan.
+- [15-Minute Strawberry Shortcake Cups](https://the-weeknight-table-dave-da3c.vercel.app/recipes/15-minute-strawberry-shortcake-cups): Ready in 15 minutes, dessert, no-bake.
+- [Buffalo Chicken Meal Prep Bowls](https://the-weeknight-table-dave-da3c.vercel.app/recipes/buffalo-chicken-meal-prep-bowls): Ready in 25 minutes, make-ahead lunch.
+- [High-Protein Turkey & Sweet Potato Skillet](https://the-weeknight-table-dave-da3c.vercel.app/recipes/high-protein-turkey-sweet-potato-skillet): Ready in 25 minutes, high-protein.
+- [Air Fryer Garlic Butter Steak Bites](https://the-weeknight-table-dave-da3c.vercel.app/recipes/air-fryer-garlic-butter-steak-bites): Ready in 13 minutes, air fryer.
+- [15-Minute Veggie Lo Mein](https://the-weeknight-table-dave-da3c.vercel.app/recipes/15-minute-veggie-lo-mein): Ready in 15 minutes.
 
 ## Boards
 

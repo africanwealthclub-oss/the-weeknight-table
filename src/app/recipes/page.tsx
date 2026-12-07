@@ -4,9 +4,9 @@ import { RECIPES, SITE_URL } from "@/data/recipes";
 import RecipeCard from "@/components/RecipeCard";
 
 export const metadata: Metadata = {
-  title: "All Recipes — 14 Quick Dinners in 30 Minutes or Less",
+  title: "All Recipes — 28 Quick Dinners in 30 Minutes or Less",
   description:
-    "Every Weeknight Table recipe: 14 dinners in 30 minutes or less — 15-minute dinners, one-pot meals, air fryer favourites, 5-ingredient dinners, meal prep lunches and desserts.",
+    "Every Weeknight Table recipe: 28 dinners in 30 minutes or less — 15-minute dinners, one-pot meals, air fryer favourites, 5-ingredient dinners, meal prep lunches and desserts.",
   alternates: { canonical: `${SITE_URL}/recipes` },
 };
 
@@ -27,17 +27,19 @@ export default function RecipesIndexPage() {
           display heading, one specific line about the week. */}
       <p className="mt-8 flex items-center gap-3 text-sm font-semibold text-terra-dark">
         <span className="h-px w-8 bg-gold" aria-hidden="true" />
-        Week 1 · Monday to Sunday
+        Weeks 1–2 · Monday to Sunday
       </p>
       <h1 className="mt-3 font-display text-4xl font-semibold sm:text-5xl">All recipes</h1>
       <p className="mt-3 max-w-2xl text-lg leading-7 text-muted">
-        Fourteen dinners, Monday to Sunday, two a day. Every one is 30
-        minutes or less from the moment you start to the moment you sit down.
+        Twenty-eight dinners across two weeks, two a day, Monday to Sunday.
+        Every one is 30 minutes or less from the moment you start to the
+        moment you sit down.
       </p>
       <p className="mt-3 text-sm leading-6 text-muted">
-        <strong className="font-semibold text-ink">This week:</strong> 3
-        fifteen-minute dinners, 3 one-pot meals, 2 air fryer favourites,
-        2 five-ingredient dinners, 2 meal prep lunches, 2 desserts.
+        <strong className="font-semibold text-ink">Both weeks:</strong> 5
+        fifteen-minute dinners, 4 one-pot meals, 4 air fryer favourites,
+        3 five-ingredient dinners, 3 meal prep lunches, 3 desserts,
+        3 sheet pan dinners, 3 high-protein dinners.
       </p>
       {/* Same grid as the homepage (gap-6, lg:gap-8) and the same
           first-row eager loading, so the two grids read as one system. */}

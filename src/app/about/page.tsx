@@ -42,9 +42,9 @@ export default function AboutPage() {
           <h2 className="mt-10 font-display text-2xl font-semibold">What you will find here</h2>
           <ul className="mt-4 list-disc space-y-2 pl-6 text-base leading-7 text-muted marker:text-terra-dark">
             <li>
-              <strong className="font-semibold text-ink">Fourteen recipes a week</strong>, two a
-              day, Monday to Sunday — planned so you never have to decide what
-              is for dinner at 5:45pm.
+              <strong className="font-semibold text-ink">Twenty-eight recipes so far</strong> — fourteen
+              a week, two a day, Monday to Sunday — planned so you never have
+              to decide what is for dinner at 5:45pm.
             </li>
             <li>
               <strong className="font-semibold text-ink">Honest times.</strong> Prep, cook, and
@@ -74,7 +74,7 @@ export default function AboutPage() {
               href="/recipes"
               className="inline-flex min-h-12 items-center rounded-full bg-forest px-6 text-base font-semibold text-white transition-colors hover:bg-forest-deep"
             >
-              Start with this week&rsquo;s recipes
+              Browse all 28 recipes
             </Link>
           </p>
         </div>
@@ -98,8 +98,8 @@ export default function AboutPage() {
               </p>
               <dl className="mt-5 space-y-3 border-t border-line pt-5 text-sm">
                 <div className="flex justify-between gap-4">
-                  <dt className="text-muted">Recipes this week</dt>
-                  <dd className="font-semibold tabular-nums">14</dd>
+                  <dt className="text-muted">Recipes so far</dt>
+                  <dd className="font-semibold tabular-nums">28</dd>
                 </div>
                 <div className="flex justify-between gap-4">
                   <dt className="text-muted">Boards</dt>

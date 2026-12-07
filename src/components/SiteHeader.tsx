@@ -162,7 +162,7 @@ export default function SiteHeader() {
                 onClick={() => setOpen(false)}
                 className="flex min-h-12 w-full items-center justify-center rounded-full bg-forest px-6 text-base font-semibold text-white transition-[background-color,transform] duration-150 ease-out hover:bg-forest-deep active:scale-[0.96]"
               >
-                Cook tonight — browse all 14 recipes
+                Cook tonight — browse all 28 recipes
               </Link>
             </li>
           </ul>

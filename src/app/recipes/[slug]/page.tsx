@@ -55,6 +55,20 @@ const RECIPE_CUISINE: Record<string, string> = {
   "honey-lime-chicken-meal-prep-rice-bowls": "Mexican",
   "15-minute-shrimp-scampi-pasta": "Italian-American",
   "30-minute-mixed-berry-crumble": "British",
+  "sheet-pan-lemon-herb-chicken-asparagus": "Mediterranean",
+  "15-minute-garlic-butter-shrimp-spinach": "American",
+  "air-fryer-lemon-pepper-chicken-wings": "American",
+  "high-protein-beef-quinoa-power-bowls": "American",
+  "sheet-pan-honey-mustard-salmon-green-beans": "American",
+  "5-ingredient-pesto-chicken-pasta": "Italian",
+  "one-pot-chicken-fajita-pasta": "Mexican",
+  "high-protein-mediterranean-tuna-white-bean-skillet": "Mediterranean",
+  "sheet-pan-sausage-peppers-potatoes": "American",
+  "15-minute-strawberry-shortcake-cups": "American",
+  "buffalo-chicken-meal-prep-bowls": "American",
+  "high-protein-turkey-sweet-potato-skillet": "Mexican",
+  "air-fryer-garlic-butter-steak-bites": "American",
+  "15-minute-veggie-lo-mein": "Chinese",
 };
 
 export default async function RecipePage({ params }: { params: Promise<{ slug: string }> }) {

@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   title: "The Weeknight Table — Quick Recipes for Busy Home Cooks",
   // Trimmed to ~158 chars (was 176, over the ~155–160 display limit).
   description:
-    "Quick, dreamy recipes for busy home cooks — dinner in 30 minutes or less. This week: 14 recipes across 15-minute dinners, one-pot meals and air fryer favourites.",
+    "Quick, dreamy recipes for busy home cooks — dinner in 30 minutes or less. 28 recipes across two weeks of 15-minute, one-pot and air fryer favourites.",
   alternates: { canonical: `${SITE_URL}/` },
 };
 
@@ -41,7 +41,7 @@ function SectionEyebrow({ children, onDark = false }: { children: ReactNode; onD
 
 export default function HomePage() {
   const featured = RECIPES[0];
-  // The grid shows all 14 recipes, including the featured one — the old
+  // The grid shows all 28 recipes, including the featured one — the old
   // slice(1) showed 13 under a heading and link that both promise 14.
   // Duplicating the featured recipe here is the normal blog pattern
   // (hero pick + full grid) and matches DESIGN_PLAN.md.
@@ -58,7 +58,7 @@ export default function HomePage() {
           <div>
             <p className="hero-enter-item flex items-center gap-3 text-sm font-semibold text-terra-dark">
               <span className="h-px w-8 bg-gold" aria-hidden="true" />
-              Week 1 · Monday to Sunday · Fourteen recipes
+              Weeks 1–2 · Monday to Sunday · 28 recipes
             </p>
             <h1 className="hero-enter-item mt-5 font-display text-5xl font-semibold leading-none sm:text-6xl">
               Dinner, decided. On the table in 30 minutes.
@@ -74,7 +74,7 @@ export default function HomePage() {
                 href="/recipes"
                 className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-forest px-6 text-base font-semibold text-white transition-[color,background-color,transform] duration-150 ease-out hover:bg-forest-deep active:scale-[0.96] sm:w-auto"
               >
-                Browse this week&rsquo;s 14 recipes
+                Browse all 28 recipes
                 <ArrowIcon />
               </Link>
               <Link
@@ -85,9 +85,10 @@ export default function HomePage() {
               </Link>
             </div>
             <p className="hero-enter-item mt-6 text-sm leading-6 text-muted">
-              <strong className="font-semibold text-ink">14 recipes this week</strong> — 3
-              fifteen-minute dinners, 3 one-pot meals, 2 air fryer favourites,
-              2 five-ingredient dinners, 2 meal prep lunches, 2 desserts.
+              <strong className="font-semibold text-ink">28 recipes across two weeks</strong> — 5
+              fifteen-minute dinners, 4 one-pot meals, 4 air fryer favourites,
+              3 five-ingredient dinners, 3 meal prep lunches, 3 desserts,
+              3 sheet pan dinners, 3 high-protein dinners.
             </p>
           </div>
           <div className="hero-enter-item hero-arch relative overflow-hidden border border-line bg-surface shadow-sm">
@@ -141,7 +142,7 @@ export default function HomePage() {
         </p>
       </section>
 
-      {/* This week's recipes — the photo grid is the page's workhorse, so
+      {/* The recipes grid — the photo grid is the page's workhorse, so
           it gets the most air: the widest section padding on the page and
           a looser grid gap at desktop. First row of cards loads eager. */}
       <section aria-labelledby="week-recipes" className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-24">
@@ -149,18 +150,19 @@ export default function HomePage() {
           <div>
             <SectionEyebrow>Two a day, Monday to Sunday</SectionEyebrow>
             <h2 id="week-recipes" className="mt-3 font-display text-3xl font-semibold sm:text-4xl">
-              This week at the table
+              Two weeks at the table
             </h2>
             <p className="mt-2 max-w-xl text-base leading-6 text-muted">
-              Fourteen recipes, Monday to Sunday, two a day. Each one timed
-              from the moment you start to the moment you sit down.
+              Twenty-eight recipes across two weeks, two a day, Monday to
+              Sunday. Each one timed from the moment you start to the moment
+              you sit down.
             </p>
           </div>
           <Link
             href="/recipes"
             className="inline-flex min-h-11 items-center gap-1.5 rounded-full border-2 border-ink/15 bg-surface px-5 text-sm font-semibold text-ink transition-[color,background-color,border-color,transform] duration-150 ease-out hover:border-forest hover:text-forest active:scale-[0.96]"
           >
-            See all 14 recipes
+            See all 28 recipes
             <ArrowIcon />
           </Link>
         </div>
@@ -198,7 +200,7 @@ export default function HomePage() {
                     <p className="font-display text-xl font-semibold leading-snug">{board.name}</p>
                     <p className="mt-2 line-clamp-3 text-sm leading-6 text-cream/80">{board.description}</p>
                     <p className="mt-4 flex items-center gap-1.5 text-sm font-semibold text-gold">
-                      {count > 0 ? `${count} recipe${count === 1 ? "" : "s"} this week` : "Recipes coming soon"}
+                      {count > 0 ? `${count} recipe${count === 1 ? "" : "s"}` : "Recipes coming soon"}
                       <span className="transition-transform duration-150 ease-out group-hover:translate-x-0.5" aria-hidden="true">
                         <ArrowIcon />
                       </span>
@@ -232,7 +234,7 @@ export default function HomePage() {
             },
             {
               title: "Eat, then plan the week",
-              text: "Two recipes a day, Monday to Sunday. Come back Monday for the next fourteen, or get them in one email with the weekly menu.",
+              text: "Two recipes a day, Monday to Sunday. Come back Monday for the next week's fourteen, or get them in one email with the weekly menu.",
             },
           ].map((step, i) => (
             <li key={step.title} className="border-t-2 border-line pt-6">
@@ -297,9 +299,9 @@ export default function HomePage() {
             The weekly menu, in your inbox
           </h2>
           <p className="mx-auto mt-3 max-w-xl text-base leading-6 text-cream/80">
-            Fourteen new recipes a week, plus the one pan worth buying next.
-            Leave your email below and the menu will land in your inbox once
-            the list is live.
+            Twenty-eight recipes so far, with fourteen new ones every week,
+            plus the one pan worth buying next. Leave your email below and
+            the menu will land in your inbox once the list is live.
           </p>
           <div className="mt-8">
             <NewsletterForm />

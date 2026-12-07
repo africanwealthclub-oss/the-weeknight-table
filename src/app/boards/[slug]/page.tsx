@@ -103,7 +103,7 @@ export default async function BoardPage({ params }: { params: Promise<{ slug: st
         <div className="mt-6 border-t border-line pt-5">
           {recipes.length > 0 ? (
             <p className="text-sm font-semibold text-terra-dark">
-              {recipes.length} recipe{recipes.length === 1 ? "" : "s"} this week
+              {recipes.length} recipe{recipes.length === 1 ? "" : "s"}
             </p>
           ) : null}
           <p className="mt-2 text-sm leading-6 text-muted">

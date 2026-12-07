@@ -1,11 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
+import { SITE_URL } from "@/data/recipes";
 
 export const metadata: Metadata = {
   title: "About — The Weeknight Table",
   description:
     "The Weeknight Table is a recipe blog for busy home cooks: every recipe is 30 minutes or less, timed from a cold pan to the plate, and written for real weeknights.",
+  alternates: { canonical: `${SITE_URL}/about` },
 };
 
 export default function AboutPage() {
@@ -81,8 +83,11 @@ export default function AboutPage() {
             <Image
               src="/banner.jpg"
               alt="The Weeknight Table banner — a warm weeknight dinner spread"
-              width={2048}
-              height={1152}
+              width={1200}
+              height={675}
+              loading="lazy"
+              decoding="async"
+              sizes="(max-width: 1024px) 100vw, 40vw"
               className="h-auto w-full object-cover"
             />
             <div className="p-6">

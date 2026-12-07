@@ -106,7 +106,7 @@ export const BOARDS: Board[] = [
     slug: "sheet-pan-dinners",
     name: "Sheet Pan Dinners",
     description:
-      "Everything on one tray, oven does the work — sheet pan chicken, salmon, sausage and veggie dinners with almost no cleanup.",
+      "Everything on one tray, oven does the work — sheet pan chicken, salmon, sausage and veggie dinners with almost no cleanup. New recipes land every Monday.",
     keywords: [
       "sheet pan dinners",
       "sheet pan chicken recipes",
@@ -119,7 +119,7 @@ export const BOARDS: Board[] = [
     slug: "high-protein-dinners",
     name: "High-Protein Dinners",
     description:
-      "Filling, flavour-first dinners packed with protein — chicken rice bowls, salmon, cottage-cheese recipes and hearty salads.",
+      "Filling, flavour-first dinners packed with protein — chicken rice bowls, salmon and hearty salads. New recipes land every Monday.",
     keywords: [
       "high protein dinner recipes",
       "high protein meals",
@@ -173,7 +173,7 @@ export const RECIPES: Recipe[] = [
     day: "Monday, Day 1",
     board: "5-ingredient-dinners",
     description:
-      "Silky, restaurant-style tomato pasta made from just five ingredients and one pot. The pasta cooks right in the sauce, so there's barely any washing up.",
+      "Silky, restaurant-style tomato pasta made from five pantry ingredients in one pot. The pasta cooks right in the sauce, so there's barely any washing up.",
     prepMinutes: 5,
     cookMinutes: 15,
     totalMinutes: 20,
@@ -185,6 +185,7 @@ export const RECIPES: Recipe[] = [
       "120 ml (½ cup) double cream (heavy cream)",
       "3 garlic cloves, minced",
       "50 g (½ cup) grated Parmesan, plus extra to serve",
+      "480 ml (2 cups) water",
     ],
     steps: [
       "Put the penne, passata, and garlic in a large deep pan or pot with 480 ml (2 cups) of water. Season with a pinch of salt.",
@@ -227,7 +228,7 @@ export const RECIPES: Recipe[] = [
       "Place the salmon in the basket in a single layer, skin-side down if it has skin. Air fry for 7–8 minutes, until the salmon flakes easily and the edges are caramelised.",
       "Brush with the remaining sauce, sprinkle with spring onion and sesame seeds, and serve with rice or steamed vegetables.",
     ],
-    affiliateProduct: "air fryer",
+    affiliateProduct: "basket air fryer",
     metaDescription:
       "Air fryer honey garlic salmon: sticky-sweet salmon with caramelised edges and a flaky centre, cooked in 13 minutes. Serves 4.",
   },
@@ -411,7 +412,7 @@ export const RECIPES: Recipe[] = [
       "Air fry for 10–12 minutes, flipping halfway, until golden, crispy, and cooked through (74°C / 165°F inside).",
       "Serve hot with ranch or honey mustard for dipping.",
     ],
-    affiliateProduct: "air fryer",
+    affiliateProduct: "basket air fryer",
     metaDescription:
       "Air fryer crispy Parmesan chicken tenders: golden panko crust, no deep frying, ready in 22 minutes. Serves 4.",
   },
@@ -476,7 +477,7 @@ export const RECIPES: Recipe[] = [
       "Bake for 16–18 minutes, until the edges are golden and set but the centre still looks slightly soft — it will finish setting as it cools.",
       "Rest for 5 minutes, then serve warm straight from the skillet with scoops of vanilla ice cream.",
     ],
-    affiliateProduct: "cast iron skillet",
+    affiliateProduct: "10-inch cast iron skillet",
     metaDescription:
       "30-minute skillet chocolate chip cookie: a giant gooey cookie with crisp edges and a molten middle, baked in one skillet. Serves 8.",
   },
@@ -534,7 +535,7 @@ export const RECIPES: Recipe[] = [
       "2 tbsp soy sauce",
       "2 garlic cloves, minced",
       "1 tbsp olive oil",
-      "300 g (1½ cups) cooked rice (about 100 g / ½ cup dry per portion)",
+      "600 g (about 3½ cups) cooked rice (about 200 g / 1 cup dry rice, cooked ahead)",
       "1 tin (400 g / 14 oz) black beans, drained and rinsed",
       "200 g (1¼ cups) sweetcorn, drained (or frozen, thawed)",
       "2 tbsp chopped fresh coriander (cilantro)",
@@ -626,7 +627,7 @@ export const RECIPES: Recipe[] = [
   },
 ];
 
-export const SITE_URL = "https://the-weeknight-table.vercel.app";
+export const SITE_URL = "https://the-weeknight-table-dave-da3c.vercel.app";
 
 export function getBoard(slug: string): Board | undefined {
   return BOARDS.find((b) => b.slug === slug);

@@ -17,9 +17,9 @@ export default function AffiliateSlot({ product }: { product: string }) {
         The {product} we cook this with
       </p>
       <p className="mt-1 text-sm leading-6 text-muted">
-        [Affiliate link slot — Amazon Associates link for a {product} goes
-        here once the account is approved. As an Amazon Associate, we may earn
-        from qualifying purchases.]
+        The Amazon Associates link for a {product} will appear here once the
+        account is approved. As an Amazon Associate, we may earn from
+        qualifying purchases.
       </p>
     </aside>
   );

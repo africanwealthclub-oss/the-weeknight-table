@@ -1,0 +1,37 @@
+# The Weeknight Table
+
+> Quick, dreamy recipes for busy home cooks — dinner in 30 minutes or less. Fourteen new recipes every week, two a day, Monday to Sunday: 15-minute dinners, one-pot meals, air fryer favourites, 5-ingredient dinners, meal prep lunches and easy desserts. Every recipe is timed from the moment you start to the moment you sit down, with ingredients, steps, servings and the pan or pot it was written around.
+
+## Pages
+
+- [The Weeknight Table — home](https://the-weeknight-table-dave-da3c.vercel.app/): This week's 14 recipes, the eight boards, how a weeknight works here, and the weekly menu signup.
+- [All recipes](https://the-weeknight-table-dave-da3c.vercel.app/recipes): The full list of this week's 14 recipes with times and servings.
+- [About](https://the-weeknight-table-dave-da3c.vercel.app/about): The rule this table runs on — every recipe timed from a cold pan to the plate, 30 minutes or less.
+
+## Recipes
+
+- [15-Minute Garlic Butter Chicken](https://the-weeknight-table-dave-da3c.vercel.app/recipes/15-minute-garlic-butter-chicken): Ready in 15 minutes.
+- [5-Ingredient Creamy Tomato Pasta](https://the-weeknight-table-dave-da3c.vercel.app/recipes/5-ingredient-creamy-tomato-pasta): Ready in 20 minutes, five ingredients.
+- [Air Fryer Honey Garlic Salmon](https://the-weeknight-table-dave-da3c.vercel.app/recipes/air-fryer-honey-garlic-salmon): Ready in 13 minutes, air fryer.
+- [One-Pot Lemon Herb Chicken & Rice](https://the-weeknight-table-dave-da3c.vercel.app/recipes/one-pot-lemon-herb-chicken-rice): Ready in 25 minutes, one pot.
+- [15-Minute Beef & Broccoli Stir-Fry](https://the-weeknight-table-dave-da3c.vercel.app/recipes/15-minute-beef-broccoli-stir-fry): Ready in 15 minutes.
+- [Mediterranean Chickpea Meal Prep Bowls](https://the-weeknight-table-dave-da3c.vercel.app/recipes/mediterranean-chickpea-meal-prep-bowls): Ready in 25 minutes, make-ahead lunch.
+- [One-Pot Creamy Garlic Parmesan Orzo](https://the-weeknight-table-dave-da3c.vercel.app/recipes/one-pot-creamy-garlic-parmesan-orzo): Ready in 20 minutes, one pot.
+- [Air Fryer Crispy Parmesan Chicken Tenders](https://the-weeknight-table-dave-da3c.vercel.app/recipes/air-fryer-crispy-parmesan-chicken-tenders): Ready in 22 minutes, air fryer.
+- [5-Ingredient Sausage & Peppers Skillet](https://the-weeknight-table-dave-da3c.vercel.app/recipes/5-ingredient-sausage-peppers-skillet): Ready in 25 minutes, five ingredients, one skillet.
+- [30-Minute Skillet Chocolate Chip Cookie](https://the-weeknight-table-dave-da3c.vercel.app/recipes/30-minute-skillet-chocolate-chip-cookie): Ready in 28 minutes, dessert.
+- [One-Pot Beef Taco Casserole](https://the-weeknight-table-dave-da3c.vercel.app/recipes/one-pot-beef-taco-casserole): Ready in 25 minutes, one pot.
+- [Honey Lime Chicken Meal Prep Rice Bowls](https://the-weeknight-table-dave-da3c.vercel.app/recipes/honey-lime-chicken-meal-prep-rice-bowls): Ready in 25 minutes, make-ahead lunch.
+- [15-Minute Shrimp Scampi Pasta](https://the-weeknight-table-dave-da3c.vercel.app/recipes/15-minute-shrimp-scampi-pasta): Ready in 15 minutes.
+- [30-Minute Mixed Berry Crumble](https://the-weeknight-table-dave-da3c.vercel.app/recipes/30-minute-mixed-berry-crumble): Ready in 30 minutes, dessert.
+
+## Boards
+
+- [15-Minute Dinners](https://the-weeknight-table-dave-da3c.vercel.app/boards/15-minute-dinners): Dinner on the table in 15 minutes flat — fast pasta, shrimp, stir-fries and skillet meals.
+- [5-Ingredient Dinners](https://the-weeknight-table-dave-da3c.vercel.app/boards/5-ingredient-dinners): Just five ingredients, zero fuss.
+- [Air Fryer Recipes](https://the-weeknight-table-dave-da3c.vercel.app/boards/air-fryer-recipes): Crispy, juicy air fryer dinners, snacks and sides.
+- [Meal Prep Lunches](https://the-weeknight-table-dave-da3c.vercel.app/boards/meal-prep-lunches): Make-ahead lunches that survive the week.
+- [One-Pot Dinners & Casseroles](https://the-weeknight-table-dave-da3c.vercel.app/boards/one-pot-dinners-casseroles): One-pot pastas, skillet dinners and casseroles with minimal washing up.
+- [Easy Desserts in 30 Minutes](https://the-weeknight-table-dave-da3c.vercel.app/boards/easy-desserts-in-30-minutes): Desserts that fit a weeknight.
+- [Sheet Pan Dinners](https://the-weeknight-table-dave-da3c.vercel.app/boards/sheet-pan-dinners): Sheet pan meals — one tray, dinner done.
+- [High-Protein Dinners](https://the-weeknight-table-dave-da3c.vercel.app/boards/high-protein-dinners): High-protein weeknight dinners.

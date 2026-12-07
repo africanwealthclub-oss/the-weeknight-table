@@ -27,12 +27,15 @@ export default function NewsletterForm() {
     return (
       <div
         role="status"
-        className="rounded-2xl border border-forest/30 bg-surface p-6 text-left"
+        className="form-success rounded-2xl border border-forest/30 bg-surface p-6 text-left"
       >
-        <p className="font-display text-xl font-semibold text-forest">You&rsquo;re on the list.</p>
+        {/* Honest copy: there is no backend and nothing is stored, so this
+            must not claim the reader is signed up or that an email is
+            coming. The form is a placeholder until a provider is wired. */}
+        <p className="font-display text-xl font-semibold text-forest">The weekly menu isn&rsquo;t ready to send yet.</p>
         <p className="mt-2 text-sm leading-6 text-muted">
-          The first weekly menu lands in your inbox on Monday. Until then, pick
-          tonight&rsquo;s dinner from the recipes above.
+          We&rsquo;re still setting it up. Until then, pick tonight&rsquo;s
+          dinner from the recipes above.
         </p>
       </div>
     );
@@ -57,18 +60,18 @@ export default function NewsletterForm() {
             if (error) setError("");
           }}
           aria-invalid={error ? true : undefined}
-          aria-describedby={error ? "newsletter-error" : undefined}
+          aria-describedby={error ? "newsletter-note newsletter-error" : "newsletter-note"}
           className="min-h-12 flex-1 rounded-full border border-line-strong bg-surface px-5 text-base text-ink placeholder:text-muted focus:border-forest"
         />
         <button
           type="submit"
-          className="min-h-12 rounded-full bg-forest px-6 text-base font-semibold text-white transition-colors hover:bg-forest-deep active:translate-y-px"
+          className="min-h-12 rounded-full bg-forest px-6 text-base font-semibold text-white transition-[color,background-color,transform] duration-150 ease-out hover:bg-forest-deep active:scale-[0.96]"
         >
           Get the weekly menu
         </button>
       </div>
-      <p className="mt-3 text-xs leading-5 text-muted">
-        One email a week, every Monday. No spam, unsubscribe anytime.
+      <p id="newsletter-note" className="mt-3 text-xs leading-5 text-cream/80">
+        One email a week, once the list is live. No spam, unsubscribe anytime.
       </p>
       {error ? (
         <p id="newsletter-error" role="alert" className="mt-2 text-sm font-medium text-terra-dark">

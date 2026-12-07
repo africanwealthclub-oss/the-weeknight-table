@@ -1,11 +1,13 @@
+import Link from "next/link";
 import type { Metadata } from "next";
-import { RECIPES } from "@/data/recipes";
+import { RECIPES, SITE_URL } from "@/data/recipes";
 import RecipeCard from "@/components/RecipeCard";
 
 export const metadata: Metadata = {
   title: "All Recipes — 14 Quick Dinners in 30 Minutes or Less",
   description:
     "Every Weeknight Table recipe: 14 dinners in 30 minutes or less — 15-minute dinners, one-pot meals, air fryer favourites, 5-ingredient dinners, meal prep lunches and desserts.",
+  alternates: { canonical: `${SITE_URL}/recipes` },
 };
 
 export default function RecipesIndexPage() {
@@ -14,7 +16,8 @@ export default function RecipesIndexPage() {
       <nav aria-label="Breadcrumb">
         <ol className="flex flex-wrap items-center gap-2 text-sm text-muted">
           <li>
-            <a href="/" className="hover:text-forest hover:underline">Home</a>
+            {/* Was a plain <a>: a full page reload for a same-site hop. */}
+            <Link href="/" className="hover:text-forest hover:underline">Home</Link>
           </li>
           <li aria-hidden="true">/</li>
           <li aria-current="page" className="font-medium text-ink">All recipes</li>

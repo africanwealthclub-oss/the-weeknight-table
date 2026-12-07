@@ -15,22 +15,37 @@ export default function IngredientChecklist({ ingredients }: { ingredients: stri
     setChecked((prev) => prev.map((value, i) => (i === index ? !value : value)));
   }
 
+  function reset() {
+    setChecked(ingredients.map(() => false));
+  }
+
   return (
     <div>
-      <p className="text-sm font-medium text-muted" aria-live="polite">
-        {doneCount === 0
-          ? `${ingredients.length} ingredients — tap each one as you add it.`
-          : `${doneCount} of ${ingredients.length} ingredients checked off.`}
-      </p>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p className="text-sm font-medium text-muted" aria-live="polite">
+          {doneCount === 0
+            ? `${ingredients.length} ingredients — tap each one as you add it.`
+            : `${doneCount} of ${ingredients.length} ingredients checked off.`}
+        </p>
+        {doneCount > 0 ? (
+          <button
+            type="button"
+            onClick={reset}
+            className="inline-flex min-h-8 items-center rounded-full border border-line bg-cream px-3 text-xs font-semibold text-forest transition-[color,background-color,border-color] duration-150 ease-out hover:border-forest"
+          >
+            Clear checks
+          </button>
+        ) : null}
+      </div>
       <ul className="mt-4 space-y-1">
         {ingredients.map((ingredient, index) => (
           <li key={index}>
-            <label className="flex min-h-11 cursor-pointer items-start gap-3 rounded-lg px-2 py-2 hover:bg-cream">
+            <label className="flex min-h-11 cursor-pointer items-start gap-3 rounded-lg px-2 py-2 transition-colors duration-150 ease-out hover:bg-cream">
               <input
                 type="checkbox"
                 checked={checked[index]}
                 onChange={() => toggle(index)}
-                className="mt-1 size-5 shrink-0 accent-[#1e4d3b]"
+                className="mt-1 size-5 shrink-0 accent-forest"
               />
               <span
                 className={`text-base leading-6 ${checked[index] ? "text-muted line-through" : "text-ink"}`}

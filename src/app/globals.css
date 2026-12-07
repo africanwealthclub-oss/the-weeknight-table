@@ -1,6 +1,13 @@
 @import "tailwindcss";
 
-/* The Weeknight Table — brand tokens (see DESIGN_PLAN.md for contrast notes) */
+/* The Weeknight Table — brand tokens (see DESIGN_PLAN.md for contrast notes).
+   Verified ratios (WCAG AA: 4.5:1 body, 3:1 large): ink on cream 14.9:1,
+   muted on cream 7.5:1, forest text on cream 9.1:1, white on forest 9.6:1,
+   white on terra-dark 5.5:1, white on terra-deep 7.6:1, gold on forest 5.1:1,
+   cream/80 on forest 6.5:1, cream/70 on forest 5.4:1.
+   Do NOT use terra #D95D39 (3.6:1) or gold #E9B44C (1.8:1) for small text
+   on cream, or white text on terra #D95D39 (3.8:1) — use terra-dark /
+   terra-deep instead. */
 @theme {
   --color-cream: #fff7ed;
   --color-surface: #fffdf9;
@@ -10,12 +17,18 @@
   --color-forest-deep: #14382a;
   --color-terra: #d95d39;
   --color-terra-dark: #b44426;
+  --color-terra-deep: #8e3a1e;
   --color-gold: #e9b44c;
   --color-line: #e7dccb;
   --color-line-strong: #d8c9ae;
 
   --font-display: "Fraunces", Georgia, serif;
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+
+  /* Motion: one custom ease-out curve for all movement (landing-page-design
+     B7 / emil-design-engineering). Never a browser default curve. */
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-ui: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @layer base {
@@ -32,25 +45,49 @@
   h4 {
     @apply font-display text-balance;
   }
+  /* Visible focus everywhere (WCAG 2.4.7, 2.4.11): 3px forest ring, 9.1:1
+     against cream. On forest surfaces the forest ring would vanish, so
+     those contexts get a gold ring (5.1:1 on forest, 6.8:1 on forest-deep). */
   :focus-visible {
     outline: 3px solid var(--color-forest);
     outline-offset: 2px;
     border-radius: 2px;
   }
+  .bg-forest :focus-visible,
+  footer :focus-visible {
+    outline-color: var(--color-gold);
+  }
   ::selection {
     background: var(--color-gold);
     color: var(--color-ink);
   }
+  a {
+    text-underline-offset: 3px;
+  }
+  input,
+  textarea {
+    caret-color: var(--color-forest);
+  }
+  /* Images get a hairline outline so photo edges stay crisp on any surface
+     (make-interfaces-feel-better §11). */
+  img {
+    outline: 1px solid rgb(0 0 0 / 0.08);
+    outline-offset: -1px;
+  }
 }
 
 /* Tagline reveal: words start muted, colour in one at a time on scroll.
-   Under reduced motion the final state shows immediately (see TaglineReveal). */
+   The muted state is applied ONLY once JS arms it (.tagline-armed), so
+   with JS disabled — or before the script runs — the text renders at full
+   contrast instead of depending on motion to become readable. Under
+   reduced motion the final state shows immediately (see TaglineReveal). */
 .tagline-word {
-  color: color-mix(in srgb, var(--color-ink) 28%, transparent);
-  transition:
-    color 600ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: color 600ms var(--ease-out-expo);
 }
-.tagline-word.is-on {
+.tagline-armed .tagline-word {
+  color: color-mix(in srgb, var(--color-ink) 28%, transparent);
+}
+.tagline-armed .tagline-word.is-on {
   color: var(--color-ink);
 }
 
@@ -65,6 +102,123 @@
   border-radius: 999px 999px 24px 24px;
 }
 
+/* Recipe cards: one hover language, transform + opacity only, 60fps.
+   Lift is 2px (taste-skill rule 5) with a soft shadow; hover is gated to
+   devices that actually hover so touch users never get a stuck state.
+   Keyboard focus on the stretched card link lifts the card the same way,
+   so keyboard and pointer users get identical feedback. */
+@media (hover: hover) {
+  .recipe-card {
+    transition:
+      transform 200ms var(--ease-out-ui),
+      box-shadow 200ms var(--ease-out-ui);
+  }
+  .recipe-card:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 2px 4px rgb(38 34 31 / 0.06),
+      0 12px 24px rgb(38 34 31 / 0.1);
+  }
+}
+.recipe-card:focus-within {
+  transform: translateY(-2px);
+  box-shadow:
+    0 2px 4px rgb(38 34 31 / 0.06),
+    0 12px 24px rgb(38 34 31 / 0.1);
+}
+
+/* Hero entrance — the page's one load moment (motion-interaction §1).
+   Staggered by semantic chunk (eyebrow, headline, copy, actions, proof)
+   at ~90ms steps, 500ms total, transform + opacity only. Pure CSS: the
+   animation ends at the fully visible state, so content is never hidden
+   waiting on JS, and reduced motion below removes it entirely. */
+.hero-enter-item {
+  animation: hero-enter 500ms var(--ease-out-expo) both;
+}
+.hero-enter-item:nth-child(1) {
+  animation-delay: 0ms;
+}
+.hero-enter-item:nth-child(2) {
+  animation-delay: 90ms;
+}
+.hero-enter-item:nth-child(3) {
+  animation-delay: 180ms;
+}
+.hero-enter-item:nth-child(4) {
+  animation-delay: 270ms;
+}
+.hero-enter-item:nth-child(5) {
+  animation-delay: 360ms;
+}
+@keyframes hero-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mobile menu links arrive one after another in reading order
+   (landing-page-design B7): 24px rise, 60ms steps, 400ms cap. */
+@keyframes menu-link-enter {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.menu-link-enter {
+  animation: menu-link-enter 300ms var(--ease-out-expo) both;
+}
+.menu-link-enter:nth-child(1) {
+  animation-delay: 0ms;
+}
+.menu-link-enter:nth-child(2) {
+  animation-delay: 60ms;
+}
+.menu-link-enter:nth-child(3) {
+  animation-delay: 120ms;
+}
+.menu-link-enter:nth-child(4) {
+  animation-delay: 180ms;
+}
+
+/* Menu toggle icon cross-fade (make-interfaces-feel-better §7): both icons
+   stay in the DOM; opacity + scale + blur, never a visibility swap. */
+.menu-icon {
+  transition:
+    opacity 200ms var(--ease-out-ui),
+    transform 200ms var(--ease-out-ui),
+    filter 200ms var(--ease-out-ui);
+}
+.menu-icon.is-hidden {
+  opacity: 0;
+  transform: scale(0.25);
+  filter: blur(4px);
+  pointer-events: none;
+}
+
+/* Newsletter success state: a single soft confirmation, not a bounce. */
+@keyframes form-success {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.form-success {
+  animation: form-success 300ms var(--ease-out-expo) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -75,6 +229,11 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+  .hero-enter-item,
+  .menu-link-enter,
+  .form-success {
+    animation: none;
   }
   .tagline-word {
     color: var(--color-ink);

@@ -11,11 +11,27 @@ function ClockIcon() {
   );
 }
 
+/* Board-coloured spines (DESIGN_PLAN.md): the top rule of each card takes
+   its board's colour, so boards are recognisable at a glance across the
+   grid. Decorative only — no text depends on these colours. Forest is the
+   default; terracotta and gold are the other two brand accents. */
+const BOARD_SPINE: Record<string, string> = {
+  "15-minute-dinners": "border-terra-dark",
+  "5-ingredient-dinners": "border-gold",
+  "air-fryer-recipes": "border-terra",
+  "meal-prep-lunches": "border-forest",
+  "one-pot-dinners-casseroles": "border-forest-deep",
+  "easy-desserts-in-30-minutes": "border-terra-dark",
+  "sheet-pan-dinners": "border-gold",
+  "high-protein-dinners": "border-forest",
+};
+
 export default function RecipeCard({ recipe }: { recipe: Recipe }) {
   const board = getBoard(recipe.board);
+  const spine = BOARD_SPINE[recipe.board] ?? "border-forest";
   return (
-    <article className="group relative flex flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-sm transition-shadow hover:shadow-md">
-      <div className="flex items-start justify-between gap-3 border-b-4 border-forest px-5 pt-5">
+    <article className="recipe-card group relative flex flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-sm">
+      <div className={`flex items-start justify-between gap-3 border-b-4 px-5 pt-5 ${spine}`}>
         <p className="text-xs font-semibold uppercase tracking-wide text-terra-dark">
           {board?.name ?? recipe.board}
         </p>
@@ -25,7 +41,7 @@ export default function RecipeCard({ recipe }: { recipe: Recipe }) {
         <h3 className="font-display text-xl font-semibold leading-snug">
           <Link
             href={`/recipes/${recipe.slug}`}
-            className="after:absolute after:inset-0 hover:text-forest focus-visible:text-forest"
+            className="after:absolute after:inset-0 hover:text-forest hover:underline hover:underline-offset-4 hover:decoration-2 focus-visible:text-forest"
           >
             {recipe.title}
           </Link>

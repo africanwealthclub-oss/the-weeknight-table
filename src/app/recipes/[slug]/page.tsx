@@ -17,11 +17,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: `${recipe.title} — Ready in ${recipe.totalMinutes} Minutes`,
     description: recipe.metaDescription,
+    alternates: { canonical: `${SITE_URL}/recipes/${recipe.slug}` },
     openGraph: {
       title: `${recipe.title} | The Weeknight Table`,
       description: recipe.metaDescription,
       type: "article",
-      images: [{ url: "/banner.jpg", width: 2048, height: 1152, alt: recipe.title }],
+      images: [{ url: "/banner.jpg", width: 1200, height: 675, alt: recipe.title }],
     },
     twitter: {
       card: "summary_large_image",
@@ -31,6 +32,29 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     },
   };
 }
+
+/* Per-recipe cuisine for the Recipe JSON-LD. recipes.ts has no cuisine
+   field (another worker owns it), so the character is read from each
+   recipe's own title/description: the chickpea bowls are Mediterranean,
+   the stir-fry is Chinese-inspired, the taco casserole is Mexican, the
+   pastas and scampi are Italian / Italian-American, and so on. The old
+   hardcoded "American" was wrong for most of the list. */
+const RECIPE_CUISINE: Record<string, string> = {
+  "15-minute-garlic-butter-chicken": "American",
+  "5-ingredient-creamy-tomato-pasta": "Italian",
+  "air-fryer-honey-garlic-salmon": "American",
+  "one-pot-lemon-herb-chicken-rice": "Mediterranean",
+  "15-minute-beef-broccoli-stir-fry": "Chinese",
+  "mediterranean-chickpea-meal-prep-bowls": "Mediterranean",
+  "one-pot-creamy-garlic-parmesan-orzo": "Italian",
+  "air-fryer-crispy-parmesan-chicken-tenders": "American",
+  "5-ingredient-sausage-peppers-skillet": "Italian-American",
+  "30-minute-skillet-chocolate-chip-cookie": "American",
+  "one-pot-beef-taco-casserole": "Mexican",
+  "honey-lime-chicken-meal-prep-rice-bowls": "Mexican",
+  "15-minute-shrimp-scampi-pasta": "Italian-American",
+  "30-minute-mixed-berry-crumble": "British",
+};
 
 export default async function RecipePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -44,6 +68,9 @@ export default async function RecipePage({ params }: { params: Promise<{ slug: s
     "@type": "Recipe",
     name: recipe.title,
     description: recipe.description,
+    // NOTE: no per-recipe food photos exist in public/ — only the generic
+    // banner — so the JSON-LD image stays the banner for all 14 recipes.
+    // Do not invent per-recipe image URLs until real photos are shot.
     image: `${SITE_URL}/banner.jpg`,
     author: { "@type": "Organization", name: "The Weeknight Table", url: SITE_URL },
     datePublished: "2026-12-07",
@@ -52,7 +79,7 @@ export default async function RecipePage({ params }: { params: Promise<{ slug: s
     totalTime: isoDuration(recipe.totalMinutes),
     recipeYield: `${recipe.servingsCount} servings`,
     recipeCategory: board?.name ?? "Dinner",
-    recipeCuisine: "American",
+    recipeCuisine: RECIPE_CUISINE[recipe.slug] ?? "American",
     recipeIngredient: recipe.ingredients,
     recipeInstructions: recipe.steps.map((step, i) => ({
       "@type": "HowToStep",
@@ -64,10 +91,15 @@ export default async function RecipePage({ params }: { params: Promise<{ slug: s
   const breadcrumbJsonLd = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
+    // 4 items, matching the visible breadcrumb exactly (Home → All
+    // recipes → board → recipe). The old JSON-LD skipped the board.
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
       { "@type": "ListItem", position: 2, name: "All recipes", item: `${SITE_URL}/recipes` },
-      { "@type": "ListItem", position: 3, name: recipe.title, item: `${SITE_URL}/recipes/${recipe.slug}` },
+      ...(board
+        ? [{ "@type": "ListItem", position: 3, name: board.name, item: `${SITE_URL}/boards/${board.slug}` }]
+        : []),
+      { "@type": "ListItem", position: board ? 4 : 3, name: recipe.title, item: `${SITE_URL}/recipes/${recipe.slug}` },
     ],
   };
 
@@ -107,7 +139,7 @@ export default async function RecipePage({ params }: { params: Promise<{ slug: s
           {recipe.title}
         </h1>
         <p className="mt-4 text-lg leading-8 text-muted">{recipe.description}</p>
-        <dl className="mt-6 flex flex-wrap gap-3">
+        <dl aria-label="Recipe times and servings" className="mt-6 flex flex-wrap gap-3">
           {[
             { term: "Prep", value: `${recipe.prepMinutes} min` },
             { term: "Cook", value: `${recipe.cookMinutes} min` },
@@ -173,7 +205,7 @@ export default async function RecipePage({ params }: { params: Promise<{ slug: s
       ) : null}
 
       <p className="mt-12 text-center">
-        <Link href="/recipes" className="inline-flex min-h-12 items-center rounded-full bg-forest px-6 text-base font-semibold text-white transition-colors hover:bg-forest-deep">
+        <Link href="/recipes" className="inline-flex min-h-12 items-center rounded-full bg-forest px-6 text-base font-semibold text-white transition-[color,background-color,transform] duration-150 ease-out hover:bg-forest-deep active:scale-[0.96]">
           Back to all recipes
         </Link>
       </p>

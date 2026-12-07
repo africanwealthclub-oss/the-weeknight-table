@@ -1,15 +1,17 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { BOARDS, RECIPES, recipesForBoard } from "@/data/recipes";
+import { BOARDS, RECIPES, SITE_URL, recipesForBoard } from "@/data/recipes";
 import RecipeCard from "@/components/RecipeCard";
 import TaglineReveal from "@/components/TaglineReveal";
 import NewsletterForm from "@/components/NewsletterForm";
 
 export const metadata: Metadata = {
   title: "The Weeknight Table — Quick Recipes for Busy Home Cooks",
+  // Trimmed to ~158 chars (was 176, over the ~155–160 display limit).
   description:
-    "Quick, dreamy recipes for busy home cooks — dinner in 30 minutes or less. This week: 14 recipes across 15-minute dinners, one-pot meals, air fryer favourites and easy desserts.",
+    "Quick, dreamy recipes for busy home cooks — dinner in 30 minutes or less. This week: 14 recipes across 15-minute dinners, one-pot meals and air fryer favourites.",
+  alternates: { canonical: `${SITE_URL}/` },
 };
 
 function ArrowIcon() {
@@ -23,7 +25,10 @@ function ArrowIcon() {
 
 export default function HomePage() {
   const featured = RECIPES[0];
-  const rest = RECIPES.slice(1);
+  // The grid shows all 14 recipes, including the featured one — the old
+  // slice(1) showed 13 under a heading and link that both promise 14.
+  // Duplicating the featured recipe here is the normal blog pattern
+  // (hero pick + full grid) and matches DESIGN_PLAN.md.
 
   return (
     <>
@@ -31,46 +36,48 @@ export default function HomePage() {
       <section className="mx-auto max-w-6xl px-4 pb-16 pt-10 sm:px-6 sm:pt-16">
         <div className="grid items-center gap-10 lg:grid-cols-2">
           <div>
-            <p className="text-sm font-semibold uppercase tracking-wide text-terra-dark">
+            <p className="hero-enter-item text-sm font-semibold uppercase tracking-wide text-terra-dark">
               Dinner in 30 minutes or less
             </p>
-            <h1 className="mt-4 font-display text-5xl font-semibold leading-[1.05] sm:text-6xl">
+            <h1 className="hero-enter-item mt-4 font-display text-5xl font-semibold leading-[1.05] sm:text-6xl">
               Dinner, decided. On the table in 30 minutes.
             </h1>
-            <p className="mt-5 max-w-xl text-lg leading-8 text-muted">
+            <p className="hero-enter-item mt-5 max-w-xl text-lg leading-8 text-muted">
               Quick, dreamy recipes for busy home cooks. No 45-minute
               &ldquo;quick&rdquo; dinners, no washing-up mountain — just food
               that tastes like you had all evening, made in the time you
               actually have.
             </p>
-            <div className="mt-8 flex flex-wrap items-center gap-4">
+            <div className="hero-enter-item mt-8 flex flex-wrap items-center gap-4">
               <Link
                 href="/recipes"
-                className="inline-flex min-h-12 items-center gap-2 rounded-full bg-forest px-6 text-base font-semibold text-white transition-colors hover:bg-forest-deep"
+                className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-forest px-6 text-base font-semibold text-white transition-[color,background-color,transform] duration-150 ease-out hover:bg-forest-deep active:scale-[0.96] sm:w-auto"
               >
                 Browse this week&rsquo;s 14 recipes
                 <ArrowIcon />
               </Link>
               <Link
                 href="#boards"
-                className="inline-flex min-h-12 items-center rounded-full border-2 border-ink/15 bg-surface px-6 text-base font-semibold text-ink transition-colors hover:border-forest hover:text-forest"
+                className="inline-flex min-h-12 w-full items-center justify-center rounded-full border-2 border-ink/15 bg-surface px-6 text-base font-semibold text-ink transition-[color,background-color,border-color,transform] duration-150 ease-out hover:border-forest hover:text-forest active:scale-[0.96] sm:w-auto"
               >
                 Pick a board
               </Link>
             </div>
-            <p className="mt-6 text-sm leading-6 text-muted">
+            <p className="hero-enter-item mt-6 text-sm leading-6 text-muted">
               <strong className="font-semibold text-ink">14 recipes this week</strong> — 3
               fifteen-minute dinners, 3 one-pot meals, 2 air fryer favourites,
               2 five-ingredient dinners, 2 meal prep lunches, 2 desserts.
             </p>
           </div>
-          <div className="hero-arch relative overflow-hidden border border-line bg-surface shadow-sm">
+          <div className="hero-enter-item hero-arch relative overflow-hidden border border-line bg-surface shadow-sm">
             <Image
               src="/banner.jpg"
               alt="The Weeknight Table — a warm weeknight dinner spread, ready in 30 minutes or less"
-              width={2048}
-              height={1152}
+              width={1200}
+              height={675}
               priority
+              decoding="async"
+              sizes="(max-width: 1024px) 100vw, 50vw"
               className="h-auto w-full object-cover"
             />
             <div className="flex items-center gap-3 border-t border-line bg-surface px-5 py-4">
@@ -79,6 +86,8 @@ export default function HomePage() {
                 alt=""
                 width={40}
                 height={40}
+                loading="eager"
+                decoding="async"
                 className="size-10 rounded-full border border-line object-cover"
               />
               <div>
@@ -91,7 +100,7 @@ export default function HomePage() {
               </div>
               <Link
                 href={`/recipes/${featured.slug}`}
-                className="ml-auto inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full bg-terra-dark px-4 text-sm font-semibold text-white transition-colors hover:bg-terra"
+                className="ml-auto inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full bg-terra-dark px-4 text-sm font-semibold text-white transition-[color,background-color,transform] duration-150 ease-out hover:bg-terra-deep active:scale-[0.96]"
               >
                 Cook it
                 <ArrowIcon />
@@ -124,14 +133,14 @@ export default function HomePage() {
           </div>
           <Link
             href="/recipes"
-            className="inline-flex min-h-11 items-center gap-1.5 rounded-full border-2 border-ink/15 bg-surface px-5 text-sm font-semibold text-ink transition-colors hover:border-forest hover:text-forest"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-full border-2 border-ink/15 bg-surface px-5 text-sm font-semibold text-ink transition-[color,background-color,border-color,transform] duration-150 ease-out hover:border-forest hover:text-forest active:scale-[0.96]"
           >
             See all 14 recipes
             <ArrowIcon />
           </Link>
         </div>
         <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {rest.map((recipe) => (
+          {RECIPES.map((recipe) => (
             <RecipeCard key={recipe.slug} recipe={recipe} />
           ))}
         </div>
@@ -191,7 +200,10 @@ export default function HomePage() {
             },
           ].map((step, i) => (
             <li key={step.title} className="rounded-2xl border border-line bg-surface p-6">
-              <p className="font-display text-4xl font-semibold text-terra" aria-hidden="true">
+              {/* terra-dark (5.2:1) not terra (3.6:1): the numeral is
+                  decorative and large, but the darker terracotta costs
+                  nothing and passes AA even at small sizes. */}
+              <p className="font-display text-4xl font-semibold text-terra-dark" aria-hidden="true">
                 {i + 1}
               </p>
               <h3 className="mt-3 font-display text-xl font-semibold leading-snug">{step.title}</h3>
@@ -209,6 +221,8 @@ export default function HomePage() {
             alt="The Weeknight Table logo mark"
             width={96}
             height={96}
+            loading="lazy"
+            decoding="async"
             className="size-24 shrink-0 rounded-full border border-line object-cover"
           />
           <div>
@@ -235,11 +249,12 @@ export default function HomePage() {
       <section id="newsletter" aria-labelledby="newsletter-heading" className="mx-auto max-w-6xl scroll-mt-24 px-4 pb-20 sm:px-6">
         <div className="rounded-3xl bg-forest px-6 py-12 text-center text-cream sm:px-12">
           <h2 id="newsletter-heading" className="mx-auto max-w-2xl font-display text-3xl font-semibold text-balance sm:text-4xl">
-            The weekly menu, every Monday
+            The weekly menu, in your inbox
           </h2>
           <p className="mx-auto mt-3 max-w-xl text-base leading-7 text-cream/80">
             Fourteen new recipes a week, plus the one pan worth buying next.
-            One email, Monday morning, before the week starts.
+            Leave your email below and the menu will land in your inbox once
+            the list is live.
           </p>
           <div className="mt-8">
             <NewsletterForm />

@@ -14,6 +14,8 @@ export default function SiteFooter() {
                 alt=""
                 width={44}
                 height={44}
+                loading="lazy"
+                decoding="async"
                 className="size-11 rounded-full border border-cream/30 object-cover"
               />
               <span className="font-display text-xl font-semibold">The Weeknight Table</span>
@@ -27,17 +29,17 @@ export default function SiteFooter() {
             <h2 className="text-sm font-semibold uppercase tracking-wide text-gold">Explore</h2>
             <ul className="mt-4 space-y-2 text-sm">
               <li>
-                <Link className="inline-flex min-h-6 items-center hover:underline" href="/recipes">
+                <Link className="inline-flex min-h-8 items-center hover:underline" href="/recipes">
                   All recipes
                 </Link>
               </li>
               <li>
-                <Link className="inline-flex min-h-6 items-center hover:underline" href="/about">
+                <Link className="inline-flex min-h-8 items-center hover:underline" href="/about">
                   About the table
                 </Link>
               </li>
               <li>
-                <Link className="inline-flex min-h-6 items-center hover:underline" href="/#newsletter">
+                <Link className="inline-flex min-h-8 items-center hover:underline" href="/#newsletter">
                   Get the weekly menu
                 </Link>
               </li>
@@ -46,10 +48,12 @@ export default function SiteFooter() {
           <nav aria-label="Recipe boards">
             <h2 className="text-sm font-semibold uppercase tracking-wide text-gold">Boards</h2>
             <ul className="mt-4 space-y-2 text-sm">
-              {BOARDS.slice(0, 6).map((board) => (
+              {/* Was BOARDS.slice(0, 6): two boards were unreachable from the
+                  footer for no reason. All eight are listed now. */}
+              {BOARDS.map((board) => (
                 <li key={board.slug}>
                   <Link
-                    className="inline-flex min-h-6 items-center hover:underline"
+                    className="inline-flex min-h-8 items-center hover:underline"
                     href={`/boards/${board.slug}`}
                   >
                     {board.name}

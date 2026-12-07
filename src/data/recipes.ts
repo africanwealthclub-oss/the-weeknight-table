@@ -7,6 +7,7 @@ export type Board = {
 
 export type Recipe = {
   slug: string;
+  image: string; // /recipes/<slug>.jpg — real Pexels food photo, see pins-build-note.md
   title: string;
   day: string;
   board: string; // board slug
@@ -133,6 +134,7 @@ export const BOARDS: Board[] = [
 export const RECIPES: Recipe[] = [
   {
     slug: "15-minute-garlic-butter-chicken",
+    image: "/recipes/15-minute-garlic-butter-chicken.jpg",
     title: "15-Minute Garlic Butter Chicken",
     day: "Monday, Day 1",
     board: "15-minute-dinners",
@@ -169,6 +171,7 @@ export const RECIPES: Recipe[] = [
   },
   {
     slug: "5-ingredient-creamy-tomato-pasta",
+    image: "/recipes/5-ingredient-creamy-tomato-pasta.jpg",
     title: "5-Ingredient Creamy Tomato Pasta",
     day: "Monday, Day 1",
     board: "5-ingredient-dinners",
@@ -199,6 +202,7 @@ export const RECIPES: Recipe[] = [
   },
   {
     slug: "air-fryer-honey-garlic-salmon",
+    image: "/recipes/air-fryer-honey-garlic-salmon.jpg",
     title: "Air Fryer Honey Garlic Salmon",
     day: "Tuesday, Day 2",
     board: "air-fryer-recipes",
@@ -234,6 +238,7 @@ export const RECIPES: Recipe[] = [
   },
   {
     slug: "one-pot-lemon-herb-chicken-rice",
+    image: "/recipes/one-pot-lemon-herb-chicken-rice.jpg",
     title: "One-Pot Lemon Herb Chicken & Rice",
     day: "Tuesday, Day 2",
     board: "one-pot-dinners-casseroles",
@@ -273,6 +278,7 @@ export const RECIPES: Recipe[] = [
   },
   {
     slug: "15-minute-beef-broccoli-stir-fry",
+    image: "/recipes/15-minute-beef-broccoli-stir-fry.jpg",
     title: "15-Minute Beef & Broccoli Stir-Fry",
     day: "Wednesday, Day 3",
     board: "15-minute-dinners",
@@ -309,6 +315,7 @@ export const RECIPES: Recipe[] = [
       "15-minute beef and broccoli stir-fry: better-than-takeout beef in a glossy soy-garlic sauce, ready in 15 minutes flat. Serves 4.",
   },  {
     slug: "mediterranean-chickpea-meal-prep-bowls",
+    image: "/recipes/mediterranean-chickpea-meal-prep-bowls.jpg",
     title: "Mediterranean Chickpea Meal Prep Bowls",
     day: "Wednesday, Day 3",
     board: "meal-prep-lunches",
@@ -346,6 +353,7 @@ export const RECIPES: Recipe[] = [
   },
   {
     slug: "one-pot-creamy-garlic-parmesan-orzo",
+    image: "/recipes/one-pot-creamy-garlic-parmesan-orzo.jpg",
     title: "One-Pot Creamy Garlic Parmesan Orzo",
     day: "Thursday, Day 4",
     board: "one-pot-dinners-casseroles",
@@ -381,6 +389,7 @@ export const RECIPES: Recipe[] = [
   },
   {
     slug: "air-fryer-crispy-parmesan-chicken-tenders",
+    image: "/recipes/air-fryer-crispy-parmesan-chicken-tenders.jpg",
     title: "Air Fryer Crispy Parmesan Chicken Tenders",
     day: "Thursday, Day 4",
     board: "air-fryer-recipes",
@@ -418,6 +427,7 @@ export const RECIPES: Recipe[] = [
   },
   {
     slug: "5-ingredient-sausage-peppers-skillet",
+    image: "/recipes/5-ingredient-sausage-peppers-skillet.jpg",
     title: "5-Ingredient Sausage & Peppers Skillet",
     day: "Friday, Day 5",
     board: "5-ingredient-dinners",
@@ -447,6 +457,7 @@ export const RECIPES: Recipe[] = [
   },
   {
     slug: "30-minute-skillet-chocolate-chip-cookie",
+    image: "/recipes/30-minute-skillet-chocolate-chip-cookie.jpg",
     title: "30-Minute Skillet Chocolate Chip Cookie",
     day: "Friday, Day 5",
     board: "easy-desserts-in-30-minutes",
@@ -483,6 +494,7 @@ export const RECIPES: Recipe[] = [
   },
   {
     slug: "one-pot-beef-taco-casserole",
+    image: "/recipes/one-pot-beef-taco-casserole.jpg",
     title: "One-Pot Beef Taco Casserole",
     day: "Saturday, Day 6",
     board: "one-pot-dinners-casseroles",
@@ -518,6 +530,7 @@ export const RECIPES: Recipe[] = [
   },
   {
     slug: "honey-lime-chicken-meal-prep-rice-bowls",
+    image: "/recipes/honey-lime-chicken-meal-prep-rice-bowls.jpg",
     title: "Honey Lime Chicken Meal Prep Rice Bowls",
     day: "Saturday, Day 6",
     board: "meal-prep-lunches",
@@ -554,6 +567,7 @@ export const RECIPES: Recipe[] = [
   },
   {
     slug: "15-minute-shrimp-scampi-pasta",
+    image: "/recipes/15-minute-shrimp-scampi-pasta.jpg",
     title: "15-Minute Shrimp Scampi Pasta",
     day: "Sunday, Day 7",
     board: "15-minute-dinners",
@@ -590,6 +604,7 @@ export const RECIPES: Recipe[] = [
   },
   {
     slug: "30-minute-mixed-berry-crumble",
+    image: "/recipes/30-minute-mixed-berry-crumble.jpg",
     title: "30-Minute Mixed Berry Crumble",
     day: "Sunday, Day 7",
     board: "easy-desserts-in-30-minutes",

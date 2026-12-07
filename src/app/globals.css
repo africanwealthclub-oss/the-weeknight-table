@@ -204,6 +204,33 @@
   pointer-events: none;
 }
 
+/* Skip-link target clears the 64px sticky header when a keyboard user
+   jumps to main content (WCAG 2.4.11 focus not obscured). The two in-page
+   anchors (#boards, #newsletter) already carry scroll-mt-24 in page.tsx,
+   so this stays scoped to #main-content rather than overriding them. */
+#main-content {
+  scroll-margin-top: 5rem;
+}
+
+/* Header wordmark underline draw (taste-skill: underlines draw): a 2px
+   forest line grows left → right under the wordmark on hover. It is a
+   solid-colour line (the linear-gradient is the standard technique for a
+   resizable underline, not a decorative gradient). Gated to devices that
+   hover so touch users never get a stuck state; the transition is
+   covered by the global reduced-motion rule below, which zeroes it. */
+.brand-wordmark {
+  background-image: linear-gradient(var(--color-forest), var(--color-forest));
+  background-size: 0% 2px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 200ms var(--ease-out-ui);
+}
+@media (hover: hover) {
+  .brand-link:hover .brand-wordmark {
+    background-size: 100% 2px;
+  }
+}
+
 /* Newsletter success state: a single soft confirmation, not a bounce. */
 @keyframes form-success {
   from {

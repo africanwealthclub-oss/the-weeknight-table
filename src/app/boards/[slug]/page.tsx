@@ -38,6 +38,13 @@ export default async function BoardPage({ params }: { params: Promise<{ slug: st
   if (!board) notFound();
   const recipes = recipesForBoard(board.slug);
 
+  // Boards worth pointing an empty board's visitors at: every board
+  // that actually has recipes, minus this one and minus 15-minute
+  // dinners, which already gets the dedicated button below.
+  const otherPopulatedBoards = BOARDS.filter(
+    (b) => b.slug !== board.slug && b.slug !== "15-minute-dinners" && recipesForBoard(b.slug).length > 0,
+  );
+
   const breadcrumbJsonLd = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -66,7 +73,7 @@ export default async function BoardPage({ params }: { params: Promise<{ slug: st
       : null;
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-14">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       {itemListJsonLd ? (
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }} />
@@ -84,16 +91,26 @@ export default async function BoardPage({ params }: { params: Promise<{ slug: st
           <li aria-current="page" className="font-medium text-ink">{board.name}</li>
         </ol>
       </nav>
-      <h1 className="mt-6 font-display text-4xl font-semibold sm:text-5xl">{board.name}</h1>
-      <p className="mt-3 max-w-2xl text-lg leading-8 text-muted">{board.description}</p>
-      {recipes.length > 0 ? (
-        <p className="mt-4 text-sm font-semibold text-terra-dark">
-          {recipes.length} recipe{recipes.length === 1 ? "" : "s"} this week
-        </p>
-      ) : null}
-      <p className="mt-4 text-sm leading-6 text-muted">
-        People also search for: {board.keywords.join(", ")}.
-      </p>
+
+      {/* Board header: the name carries the page, a short gold rule
+          (the pin signature) sets it off from the description, and the
+          count + keywords sit in their own ruled meta block instead of
+          trailing as loose lines. */}
+      <header className="mt-8 max-w-3xl">
+        <h1 className="font-display text-4xl font-semibold leading-tight sm:text-5xl">{board.name}</h1>
+        <div aria-hidden="true" className="mt-5 h-1 w-16 bg-gold" />
+        <p className="mt-5 text-lg leading-8 text-muted">{board.description}</p>
+        <div className="mt-6 border-t border-line pt-5">
+          {recipes.length > 0 ? (
+            <p className="text-sm font-semibold text-terra-dark">
+              {recipes.length} recipe{recipes.length === 1 ? "" : "s"} this week
+            </p>
+          ) : null}
+          <p className="mt-2 text-sm leading-6 text-muted">
+            People also search for: {board.keywords.join(", ")}.
+          </p>
+        </div>
+      </header>
 
       {recipes.length > 0 ? (
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -102,8 +119,8 @@ export default async function BoardPage({ params }: { params: Promise<{ slug: st
           ))}
         </div>
       ) : (
-        <div className="mt-10 rounded-3xl border border-line bg-surface p-8 text-center sm:p-12">
-          <p className="font-display text-2xl font-semibold">No recipes on this board yet</p>
+        <div className="mt-10 rounded-3xl border border-line bg-surface px-6 py-12 text-center sm:px-12 sm:py-16">
+          <p className="font-display text-2xl font-semibold sm:text-3xl">No recipes on this board yet</p>
           <p className="mx-auto mt-3 max-w-md text-base leading-7 text-muted">
             {board.name} is one of our next boards to fill. New recipes land
             every Monday — until then, the 15-minute board has tonight covered.
@@ -114,6 +131,23 @@ export default async function BoardPage({ params }: { params: Promise<{ slug: st
           >
             See 15-minute dinners
           </Link>
+          {otherPopulatedBoards.length > 0 ? (
+            <div className="mx-auto mt-10 max-w-lg border-t border-line pt-8">
+              <p className="text-sm font-semibold text-ink">Meanwhile, these boards are cooking</p>
+              <ul className="mt-4 flex flex-wrap justify-center gap-2">
+                {otherPopulatedBoards.map((b) => (
+                  <li key={b.slug}>
+                    <Link
+                      href={`/boards/${b.slug}`}
+                      className="inline-flex min-h-11 items-center rounded-full border border-line bg-cream px-4 text-sm font-semibold text-ink transition-[color,background-color,border-color,transform] duration-150 ease-out hover:border-forest hover:text-forest active:scale-[0.96]"
+                    >
+                      {b.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
         </div>
       )}
     </div>

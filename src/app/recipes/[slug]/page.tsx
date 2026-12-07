@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -22,13 +23,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       title: `${recipe.title} | The Weeknight Table`,
       description: recipe.metaDescription,
       type: "article",
-      images: [{ url: "/banner.jpg", width: 1200, height: 675, alt: recipe.title }],
+      images: [{ url: recipe.image, width: 1200, height: 900, alt: recipe.title }],
     },
     twitter: {
       card: "summary_large_image",
       title: `${recipe.title} | The Weeknight Table`,
       description: recipe.metaDescription,
-      images: ["/banner.jpg"],
+      images: [recipe.image],
     },
   };
 }
@@ -68,10 +69,9 @@ export default async function RecipePage({ params }: { params: Promise<{ slug: s
     "@type": "Recipe",
     name: recipe.title,
     description: recipe.description,
-    // NOTE: no per-recipe food photos exist in public/ — only the generic
-    // banner — so the JSON-LD image stays the banner for all 14 recipes.
-    // Do not invent per-recipe image URLs until real photos are shot.
-    image: `${SITE_URL}/banner.jpg`,
+    // Real per-recipe Pexels photo (recipes.ts `image`, 1200x900), not
+    // the generic banner — the JSON-LD image matches the visible hero.
+    image: `${SITE_URL}${recipe.image}`,
     author: { "@type": "Organization", name: "The Weeknight Table", url: SITE_URL },
     datePublished: "2026-12-07",
     prepTime: isoDuration(recipe.prepMinutes),
@@ -104,7 +104,7 @@ export default async function RecipePage({ params }: { params: Promise<{ slug: s
   };
 
   return (
-    <article className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+    <article className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-14">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(recipeJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       <nav aria-label="Breadcrumb">
@@ -131,58 +131,111 @@ export default async function RecipePage({ params }: { params: Promise<{ slug: s
         </ol>
       </nav>
 
-      <header className="mt-8 max-w-3xl">
-        <p className="text-sm font-semibold uppercase tracking-wide text-terra-dark">
-          {board?.name} · {recipe.day}
-        </p>
-        <h1 className="mt-3 font-display text-4xl font-semibold leading-tight sm:text-5xl">
-          {recipe.title}
-        </h1>
-        <p className="mt-4 text-lg leading-8 text-muted">{recipe.description}</p>
-        <dl aria-label="Recipe times and servings" className="mt-6 flex flex-wrap gap-3">
-          {[
-            { term: "Prep", value: `${recipe.prepMinutes} min` },
-            { term: "Cook", value: `${recipe.cookMinutes} min` },
-            { term: "Total", value: `${recipe.totalMinutes} min${recipe.restNote ? ` ${recipe.restNote}` : ""}` },
-            { term: "Serves", value: recipe.servings },
-          ].map((item) => (
-            <div
-              key={item.term}
-              className="flex min-h-11 items-baseline gap-2 rounded-full border border-line bg-surface px-4 py-2"
-            >
-              <dt className="text-xs font-semibold uppercase tracking-wide text-muted">{item.term}</dt>
-              <dd className="text-sm font-semibold tabular-nums">{item.value}</dd>
+      {/* Photo-led hero: the dish leads. On mobile the photo sits above
+          the title (visual order); in the DOM the title still comes
+          first so the h1 stays early for readers and search. The board
+          and day move out of the old eyebrow above the h1 and into a
+          byline under the description, where they read as metadata. */}
+      <div className="mt-8 grid items-start gap-8 lg:mt-10 lg:grid-cols-2 lg:gap-12">
+        <header className="order-last lg:order-first">
+          <h1 className="font-display text-4xl font-semibold leading-tight sm:text-5xl">
+            {recipe.title}
+          </h1>
+          <p className="mt-4 max-w-[65ch] text-lg leading-8 text-muted">{recipe.description}</p>
+          {board ? (
+            <p className="mt-4 text-sm leading-6 text-muted">
+              From{" "}
+              <Link href={`/boards/${board.slug}`} className="font-semibold text-forest hover:underline">
+                {board.name}
+              </Link>
+              {" · "}
+              {recipe.day}
+            </p>
+          ) : null}
+          {/* Facts strip: hairline-ruled, not pills — the total is the
+              promise, so it reads larger and in forest. Tabular numerals
+              keep the strip steady. */}
+          <dl
+            aria-label="Recipe times and servings"
+            className="mt-8 grid grid-cols-2 gap-x-6 gap-y-6 border-y border-line py-6 sm:grid-cols-4"
+          >
+            <div>
+              <dt className="text-xs font-semibold uppercase tracking-wide text-muted">Prep</dt>
+              <dd className="mt-1.5 text-xl font-semibold tabular-nums">{recipe.prepMinutes} min</dd>
             </div>
-          ))}
-        </dl>
-      </header>
+            <div>
+              <dt className="text-xs font-semibold uppercase tracking-wide text-muted">Cook</dt>
+              <dd className="mt-1.5 text-xl font-semibold tabular-nums">{recipe.cookMinutes} min</dd>
+            </div>
+            <div>
+              <dt className="text-xs font-semibold uppercase tracking-wide text-muted">Total</dt>
+              <dd className="mt-1 font-display text-2xl font-semibold tabular-nums text-forest">
+                {recipe.totalMinutes} min
+              </dd>
+              {recipe.restNote ? (
+                <dd className="mt-0.5 text-xs leading-5 text-muted">{recipe.restNote}</dd>
+              ) : null}
+            </div>
+            <div>
+              <dt className="text-xs font-semibold uppercase tracking-wide text-muted">Serves</dt>
+              <dd className="mt-1.5 text-xl font-semibold tabular-nums">{recipe.servings}</dd>
+            </div>
+          </dl>
+        </header>
 
-      <div className="mt-12 grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-        <div>
+        {/* No caption under the photo (taste-skill): the picture is the
+            dish, the title beside it already names it. The arched frame
+            echoes the home hero's dinner-plate frame. */}
+        <figure className="hero-arch order-first overflow-hidden border border-line bg-surface shadow-sm lg:order-last">
+          <Image
+            src={recipe.image}
+            alt={recipe.title}
+            width={1200}
+            height={900}
+            priority
+            decoding="async"
+            sizes="(max-width: 1024px) 100vw, 50vw"
+            className="aspect-[4/3] w-full object-cover"
+          />
+        </figure>
+      </div>
+
+      <div className="mt-12 grid gap-10 lg:mt-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-12">
+        {/* Ingredients stay in view while the cook scrolls the method:
+            sticky on desktop (top-24 clears the 64px sticky header),
+            normal flow on mobile where the column stacks first. */}
+        <div className="lg:sticky lg:top-24 lg:self-start">
           <h2 className="font-display text-2xl font-semibold">Ingredients</h2>
           <div className="mt-4 rounded-2xl border border-line bg-surface p-5 sm:p-6">
             <IngredientChecklist ingredients={recipe.ingredients} />
           </div>
-          <div className="mt-6">
-            <AffiliateSlot product={recipe.affiliateProduct} />
-          </div>
         </div>
         <div>
           <h2 className="font-display text-2xl font-semibold">Method</h2>
-          <ol className="mt-4 space-y-4">
+          {/* Ruled steps, not identical cards: the numbers are a real
+              sequence, so large serif numerals carry it — one quiet
+              hairline between steps instead of a box per step. */}
+          <ol className="mt-2 border-t border-line">
             {recipe.steps.map((step, i) => (
-              <li key={i} className="flex gap-4 rounded-2xl border border-line bg-surface p-5">
+              <li key={i} className="flex gap-5 border-b border-line py-6">
                 <span
                   aria-hidden="true"
-                  className="flex size-9 shrink-0 items-center justify-center rounded-full bg-forest font-display text-lg font-semibold text-white"
+                  className="w-7 shrink-0 pt-0.5 font-display text-2xl font-semibold leading-none text-terra-dark tabular-nums"
                 >
                   {i + 1}
                 </span>
-                <p className="pt-1 text-base leading-7">{step}</p>
+                <p className="text-base leading-7">{step}</p>
               </li>
             ))}
           </ol>
-          <p className="mt-6 rounded-2xl bg-forest/10 p-5 text-sm leading-6 text-ink">
+          {/* The affiliate slot sits at the natural stopping point: the
+              cook has just read how to make it, so "the pan we cook this
+              with" is the next question — not buried under the shopping
+              list. Copy unchanged; it is still an honest placeholder. */}
+          <div className="mt-8">
+            <AffiliateSlot product={recipe.affiliateProduct} />
+          </div>
+          <p className="mt-6 rounded-2xl border border-line bg-forest/10 p-5 text-sm leading-6 text-ink">
             <strong className="font-semibold">Cook&rsquo;s note:</strong> times are
             timed from a cold pan to the plate. If your hob runs hot, pull the
             pan a minute early — everything here is better slightly under than
@@ -193,9 +246,19 @@ export default async function RecipePage({ params }: { params: Promise<{ slug: s
 
       {related.length > 0 ? (
         <section aria-labelledby="related-heading" className="mt-16 border-t border-line pt-12">
-          <h2 id="related-heading" className="font-display text-3xl font-semibold">
-            More from {board?.name}
-          </h2>
+          <div className="flex flex-wrap items-baseline justify-between gap-3">
+            <h2 id="related-heading" className="font-display text-3xl font-semibold">
+              More from {board?.name}
+            </h2>
+            {board ? (
+              <Link
+                href={`/boards/${board.slug}`}
+                className="text-sm font-semibold text-forest hover:underline"
+              >
+                See all {board.name} recipes
+              </Link>
+            ) : null}
+          </div>
           <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {related.map((r) => (
               <RecipeCard key={r.slug} recipe={r} />
